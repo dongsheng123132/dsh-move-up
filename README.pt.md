@@ -15,13 +15,13 @@ Adiciona **Mover para o topo** ao menu `…` de um espaço de trabalho do DeepSe
 DSH desktop: **Configurações → Plugins → Adicionar plugin**.
 
 ```text
-dsh-move-up@0.4.3
+dsh-move-up@0.4.5
 ```
 
 Via CLI:
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.3
+dsh plugin --profile <profile> add dsh-move-up@0.4.5
 ```
 
 ## O que foi verificado

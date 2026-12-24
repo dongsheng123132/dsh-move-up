@@ -15,13 +15,13 @@
 DSH для компьютера: **Настройки → Плагины → Добавить плагин**.
 
 ```text
-dsh-move-up@0.4.3
+dsh-move-up@0.4.5
 ```
 
 Через CLI:
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.3
+dsh plugin --profile <profile> add dsh-move-up@0.4.5
 ```
 
 ## Что проверено

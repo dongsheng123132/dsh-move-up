@@ -15,13 +15,13 @@ Fügt **Nach oben verschieben** zum `…`-Menü eines Arbeitsbereichs in DeepSee
 DSH Desktop: **Einstellungen → Plugins → Plugin hinzufügen**.
 
 ```text
-dsh-move-up@0.4.3
+dsh-move-up@0.4.5
 ```
 
 Per CLI:
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.3
+dsh plugin --profile <profile> add dsh-move-up@0.4.5
 ```
 
 ## Was geprüft ist

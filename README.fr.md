@@ -15,13 +15,13 @@ Ajoute **Déplacer en haut** au menu `…` d'un espace de travail de DeepSeek Ha
 DSH bureau : **Réglages → Extensions → Ajouter une extension**.
 
 ```text
-dsh-move-up@0.4.3
+dsh-move-up@0.4.5
 ```
 
 En CLI :
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.3
+dsh plugin --profile <profile> add dsh-move-up@0.4.5
 ```
 
 ## Ce qui est vérifié
