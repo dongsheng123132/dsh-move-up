@@ -15,13 +15,13 @@ Añade **Mover arriba** al menú `…` de un espacio de trabajo de DeepSeek Harn
 DSH de escritorio: **Ajustes → Complementos → Añadir complemento**.
 
 ```text
-dsh-move-up@0.4.5
+dsh-move-up@0.4.6
 ```
 
 Por CLI:
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.5
+dsh plugin --profile <profile> add dsh-move-up@0.4.6
 ```
 
 ## Qué está verificado

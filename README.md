@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-move-up"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-move-up"></a>
   <a href="https://www.npmjs.com/package/dsh-move-up"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-move-up"></a>
-  <img alt="DSH tested 0.2.1-rc.5 - 0.2.2-rc.3" src="https://img.shields.io/badge/DSH_tested-0.2.1--rc.5%20%E2%86%92%200.2.2--rc.3-4c8dff">
+  <img alt="DSH tested 0.2.1-rc.5 - 0.3.0-rc.4" src="https://img.shields.io/badge/DSH_tested-0.2.1--rc.5%20%E2%86%92%200.3.0--rc.4-4c8dff">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
   <a href="https://www.dsh.so/artifact/dsh-move-up/"><img alt="dsh.so risk: low" src="https://cdn.dsh.so/badge/dsh-move-up.svg"></a>
 </p>
@@ -37,13 +37,13 @@ context-menu backend:
 In the DSH desktop app: **Settings → Plugins → Add plugin**, then enter:
 
 ```text
-dsh-move-up@0.4.5
+dsh-move-up@0.4.6
 ```
 
 For a headless or CLI-managed profile:
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.5
+dsh plugin --profile <profile> add dsh-move-up@0.4.6
 ```
 
 ### Upgrading from an older package name
@@ -82,7 +82,7 @@ Open **Plugins → Discover → Add index source**, paste the URL, then search f
 
 ```sh
 npm ci
-npm run check          # typecheck + build + 22 tests
+npm run check          # typecheck + build + 23 tests
 npm run compat:matrix  # installs real host versions and re-runs the composition suite
 ```
 

@@ -23,7 +23,7 @@ export interface MoveToTopResult {
 }
 
 /** Why a move could not be performed. */
-export type MoveToTopFailure = 'none' | 'unsupported-host' | 'write-failed'
+export type MoveToTopFailure = 'none' | 'unsupported-host' | 'write-failed' | 'order-conflict'
 
 /** Failure result for an empty registry, an unknown workspace, a host whose
  * registry API is missing, or a rejected durable write. */
@@ -104,7 +104,14 @@ export class MoveUpService extends Service {
       try {
         // The write already succeeded, so read-back failures are not "not written".
         const next = await registry.insertBefore(workspaceId as WorkspaceId, first.id as WorkspaceId)
-        return { ok: true, moved: true, order: (next ?? []).map(id => String(id)) }
+        // The host has a mutation queue of its own: a manual drag may commit
+        // between our read and our write. Report that honestly instead of
+        // announcing success for an order the host did not apply.
+        const after = (next ?? []).map(id => String(id))
+        if (after[0] !== workspaceId) {
+          return { ok: false, reason: 'order-conflict', message: '顺序被其他操作同时改动，请刷新后重试' }
+        }
+        return { ok: true, moved: true, order: after }
       } catch (error) {
         return { ok: false, reason: 'write-failed', message: `顺序没有写入：${messageOf(error)}` }
       }

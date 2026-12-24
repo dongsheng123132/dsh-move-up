@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-move-up"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-move-up"></a>
   <a href="https://www.npmjs.com/package/dsh-move-up"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-move-up"></a>
-  <img alt="DSH tested 0.2.1-rc.5 - 0.2.2-rc.3" src="https://img.shields.io/badge/DSH_tested-0.2.1--rc.5%20%E2%86%92%200.2.2--rc.3-4c8dff">
+  <img alt="DSH tested 0.2.1-rc.5 - 0.3.0-rc.4" src="https://img.shields.io/badge/DSH_tested-0.2.1--rc.5%20%E2%86%92%200.3.0--rc.4-4c8dff">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg">
   <a href="https://www.dsh.so/artifact/dsh-move-up/"><img alt="dsh.so risk: low" src="https://cdn.dsh.so/badge/dsh-move-up.svg"></a>
 </p>
@@ -32,13 +32,13 @@
 DSH 桌面版：**设置 → 插件 → 添加插件**，输入：
 
 ```text
-dsh-move-up@0.4.5
+dsh-move-up@0.4.6
 ```
 
 headless 或 CLI 管理的 profile：
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.5
+dsh plugin --profile <profile> add dsh-move-up@0.4.6
 ```
 
 ### 从旧包名迁移
@@ -77,7 +77,7 @@ https://raw.githubusercontent.com/dongsheng123132/dsh-move-up/main/plugin-index.
 
 ```sh
 npm ci
-npm run check          # 类型检查 + 构建 + 22 个测试
+npm run check          # 类型检查 + 构建 + 23 个测试
 npm run compat:matrix  # 真装多个宿主版本，重跑组合测试
 ```
 

@@ -107,7 +107,11 @@ test('route accepts only move-to-top bodies and reports errors', async t => {
   const movedBody = await moved.json()
   assert.equal(movedBody.ok, true)
   assert.equal(movedBody.moved, true)
+  assert.deepEqual(Object.keys(movedBody).sort(), ['moved', 'ok'], 'the HTTP response does not leak the durable order')
   assert.deepEqual(registry.list().map(e => e.id), ['c', 'a', 'b'])
+  const again = await handleMoveRequest(service, post({ workspaceId: 'c', action: 'move-to-top' }))
+  assert.equal(again.status, 200)
+  assert.deepEqual(await again.json(), { ok: true, moved: false })
 
   for (const body of [[], null, {}, { workspaceId: '', action: 'move-to-top' }, { workspaceId: 'a' }, { workspaceId: 'a', action: 'pin' }, { action: 'move-to-top' }, { workspaceId: 1, action: 'move-to-top' }]) {
     assert.equal((await handleMoveRequest(service, post(body))).status, 400, `rejects ${JSON.stringify(body)}`)
@@ -176,4 +180,28 @@ test('a rejected durable write is reported as write-failed with the host message
   assert.match(result.message, /storage is read-only/)
   assert.deepEqual(registry.list().map(e => e.id), ['a', 'b', 'c'], 'order is unchanged after a rejected write')
   assert.equal((await handleMoveRequest(service, post({ workspaceId: 'c', action: 'move-to-top' }))).status, 500)
+})
+
+/** Simulates a manual drag that commits between our read and our write:
+ * the host accepts the write but the returned order no longer starts with the
+ * workspace we asked to move. */
+class ConcurrentDragRegistry extends Registry {
+  async insertBefore(id) {
+    await new Promise(resolve => setImmediate(resolve))
+    const requested = this.items.find(item => item.id === id)
+    const dragged = this.items.find(item => item.id === 'b')
+    this.items = [dragged, requested, ...this.items.filter(item => item.id !== 'b' && item.id !== id)]
+    return this.items.map(item => item.id)
+  }
+}
+
+test('a concurrent manual drag is reported as order-conflict instead of a false success', async t => {
+  const { registry, service } = await bootWith(t, ConcurrentDragRegistry)
+  const result = await service.moveToTop('c')
+  assert.equal(result.ok, false)
+  assert.equal(result.reason, 'order-conflict')
+  assert.deepEqual(registry.list().map(e => e.id), ['b', 'c', 'a'])
+  const response = await handleMoveRequest(service, post({ workspaceId: 'c', action: 'move-to-top' }))
+  assert.equal(response.status, 409)
+  assert.equal((await response.json()).reason, 'order-conflict')
 })

@@ -20,7 +20,7 @@ export interface MoveToTopResult {
     readonly order: readonly string[];
 }
 /** Why a move could not be performed. */
-export type MoveToTopFailure = 'none' | 'unsupported-host' | 'write-failed';
+export type MoveToTopFailure = 'none' | 'unsupported-host' | 'write-failed' | 'order-conflict';
 /** Failure result for an empty registry, an unknown workspace, a host whose
  * registry API is missing, or a rejected durable write. */
 export interface MoveToTopError {

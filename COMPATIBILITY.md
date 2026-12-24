@@ -10,7 +10,7 @@ What this plugin promises, how that promise is checked, and what happens when a 
 "engines": { "dsh": ">=0.2.1-rc.5", "node": ">=22" }
 ```
 
-The host applies `engines.dsh` **before** peer ranges (`dsh-app-boot` → `unmetRequirements`). With no upper bound, a DSH upgrade cannot block the plugin from loading; the plugin is responsible for degrading honestly, and it does (see the table below). Peer ranges repeat the same lower bound so npm/pnpm resolution agrees:
+The host applies `engines.dsh` **before** peer ranges (`dsh-app-boot` → `unmetRequirements`). With no upper bound, a DSH upgrade cannot block the plugin from loading; the plugin is responsible for degrading honestly, and it does (see the table below). Peer ranges repeat the same lower bound so the package and the host tell one story. DSH evaluates them with prerelease versions enabled, as it does for `engines.dsh`; plain npm semver is stricter about prerelease floors, which is why the host check is the authority:
 
 ```json
 "@deepseek-ai/cordis": ">=4.0.5",
@@ -63,11 +63,14 @@ That row is the bug this release fixes: the published 0.3.0 could not be install
 
 | host | cordis | declared | install | composition tests | structured menu | verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0.2.1-rc.5 | 4.0.5 | satisfied | ok (43 s cold) | **8/8** | absent in that host bundle → fallback | **PASS** |
-| 0.2.2-rc.1 | 4.1.0 | satisfied | ok | **8/8** | present | **PASS** |
-| 0.2.2-rc.3 | 4.1.0 | satisfied | ok | **8/8** | present | **PASS** |
+| 0.2.1-rc.5 | 4.0.5 | satisfied | ok (43 s cold) | **9/9** | absent in that host bundle → fallback | **PASS** |
+| 0.2.2-rc.1 | 4.1.0 | satisfied | ok | **9/9** | present | **PASS** |
+| 0.2.2-rc.3 | 4.1.0 | satisfied | ok | **9/9** | present | **PASS** |
+| 0.3.0-rc.4 | 4.2.1 | satisfied | ok | **9/9** | present | **PASS** |
 
 Run `npm run compat:matrix` (about a minute; `--json` for machine output). The script installs the real `@deepseek-ai` packages for each host version into a throwaway tree, runs the same composition test there, and reports whether that host's client bundle carries the structured menu API. Registry answers other than 200/404 abort the run instead of being read as "not published".
+
+The 0.3.0-rc.4 row was measured on 2026-12-24 with the plugin's devDependencies moved to that host generation (`cordis` 4.2.1, `dsh-workspace` / `dsh-client-connection` 0.3.0-rc.4). The script now compiles with `tsc` before it copies `lib/`, so the matrix cannot certify a stale build. This is package-level evidence only: the real host packages install and the composition suite passes, but no desktop GUI click-through has been run on 0.3.0-rc.4.
 <!-- MATRIX:END -->
 
 What the matrix does **not** do: it does not click through the desktop GUI.
@@ -95,7 +98,7 @@ Same driving method (CDP into the Electron renderer), Windows 11, DSH desktop `0
 | click on the 3rd workspace | order `321b…,f497…,c186…` → `c186…,321b…,f497…`; toast `已移到最上面` |
 | durable write | `storages/workspace.json` `workspaceIds[0]` = the moved id |
 
-Still not exercised: Linux, and the desktop shell's own update flow.
+Still not exercised: Linux, the desktop shell's own update flow, and a GUI click-through on 0.3.0-rc.4.
 
 ## Upgrade runbook (when a new DSH version ships)
 
@@ -105,7 +108,7 @@ curl -sS https://registry.npmjs.org/@deepseek-ai%2fdsh-workspace -o /tmp/ws.json
   node -e 'console.log(Object.keys(require("/tmp/ws.json").versions).slice(-8).join(" "))'
 
 # 2. Run the same suite against the new host version (and the old ones)
-npm run compat:matrix -- --hosts 0.2.1-rc.5,0.2.2-rc.3,<new>
+npm run compat:matrix -- --hosts 0.2.1-rc.5,0.2.2-rc.3,0.3.0-rc.4,<new>
 
 # 3. If a backend moved, the report names the failing host and the step.
 #    The declaration needs no change (lower bound only). Fix code if needed,
@@ -116,7 +119,8 @@ If the structured backend disappears in a future host, the DOM fallback still sh
 
 ## Known limits
 
-- Verified on macOS (Apple Silicon) desktop builds. Windows and Linux desktop builds have not been exercised.
+- Desktop click-throughs cover macOS (Apple Silicon) and Windows 11 (at DSH 0.2.2-rc.3). Linux desktop builds have not been exercised. 0.3.0-rc.4 is covered by the automated matrix only (see §2).
+- DSH 0.3.0-rc.4 can show workspaces as a tree. `insertBefore` reorders the host's global workspace list; a child workspace may still be displayed under its parent after a move, so in tree view it may not appear at the very top of the screen.
 - The DOM fallback depends on the sidebar markup. It is tolerant, but a host that renames every attribute would leave only the structured backend.
 - A menu shows the action even when the workspace is already first; the server then answers `moved: false` and the UI reports “already at the top” instead of writing.
 - **Keep exactly one implementation enabled.** `dsh-plugin-workspace-favorites` and the pre-0.2.3 `dsh-plugin-workspace-move-top` paint their row into the menu DOM, while this package (and its compatibility build from 0.2.4) registers a data contribution the host renders. Neither side can see the other, so with two of them enabled the menu really does show the action twice. The plugin cannot dedupe this from the client; the install has to.

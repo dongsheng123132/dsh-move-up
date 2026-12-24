@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.6 — 2026-12-24
+
+Compatibility and honest-failure release after an independent review; same feature.
+
+- **Checked against DSH 0.3.0-rc.4.** The real host packages install and the
+  composition suite passes **9/9** on 0.3.0-rc.4, as on 0.2.1-rc.5, 0.2.2-rc.1
+  and 0.2.2-rc.3. Dev dependencies now track the 0.3.0-rc.4 generation
+  (`cordis` 4.2.1, `dsh-workspace` / `dsh-client-connection` 0.3.0-rc.4); the
+  matrix includes that host, and builds the TypeScript first in CI and in the
+  script so it cannot certify a stale `lib/`. GUI click-through on 0.3.0-rc.4
+  has not been repeated.
+- **A move that loses to a concurrent manual drag is no longer reported as
+  success.** After `insertBefore`, the service reads the durable order back; if
+  the requested workspace is not first, it answers `order-conflict` (HTTP 409)
+  instead of `moved: true`.
+- **The HTTP success body no longer carries the full workspace order**, only
+  `{ ok: true, moved }`. The order stays inside the plugin.
+- **Missing host APIs degrade instead of escaping `apply`.** A missing or
+  throwing `connection.fetch.register`, and a missing registry write, leave the
+  plugin loaded and surface a readable message/HTTP 501.
+- Docs: README badges now say “DSH tested 0.2.1-rc.5 → 0.3.0-rc.4”, install
+  commands point at 0.4.6, and COMPATIBILITY.md records the four-host matrix
+  plus the 0.3.0-rc.4 limits (tree view can still show a moved child under its
+  parent).
+
 ## 0.4.5 — 2026-11-18
 
 Install-robustness release; same behaviour.

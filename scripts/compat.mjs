@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = dirname(dirname(fileURLToPath(import.meta.url)))
 const REGISTRY = 'https://registry.npmjs.org'
-const DEFAULT_HOSTS = ['0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.3']
+const DEFAULT_HOSTS = ['0.2.1-rc.5', '0.2.2-rc.1', '0.2.2-rc.3', '0.3.0-rc.4']
 const args = process.argv.slice(2)
 const flag = (name, fallback) => {
   const at = args.indexOf(`--${name}`)
@@ -31,6 +31,11 @@ const JSON_ONLY = args.includes('--json')
 const log = (...values) => { if (!JSON_ONLY) process.stderr.write(values.join(' ') + '\n') }
 
 const pkg = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'))
+// Compile first: never certify a stale lib/ left by an earlier build.
+execFileSync(process.execPath, [join(REPO, 'node_modules', 'typescript', 'bin', 'tsc'), '-p', 'tsconfig.json'], {
+  cwd: REPO,
+  stdio: JSON_ONLY ? 'ignore' : 'inherit',
+})
 // These follow the host version. cordis has its own line (4.0.5 / 4.1.0), so its
 // concrete version is resolved from the host package's peer range instead.
 const hostPackages = ['@deepseek-ai/dsh-workspace', '@deepseek-ai/dsh-client-connection', '@deepseek-ai/dsh-client-ui-workspace']

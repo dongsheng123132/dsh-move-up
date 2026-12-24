@@ -15,13 +15,13 @@ DeepSeek Harness のワークスペースメニュー「…」に **「一番上
 DSH デスクトップ版：**設定 → プラグイン → プラグインを追加** で次を入力します。
 
 ```text
-dsh-move-up@0.4.5
+dsh-move-up@0.4.6
 ```
 
 CLI の場合：
 
 ```sh
-dsh plugin --profile <profile> add dsh-move-up@0.4.5
+dsh plugin --profile <profile> add dsh-move-up@0.4.6
 ```
 
 ## 確認済みの範囲
